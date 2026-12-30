@@ -1,6 +1,6 @@
 # keep-score
 
-**A skill that makes your AI grade its own work, remember what you corrected, and stop making the same mistake twice.**
+**A skill that makes your AI grade its own work and remember what you corrected, so that you don't have to say it twice.**
 
 You correct an AI, it fixes the thing, and the next day it does it again. With this skill it writes your correction down in your own words, together with the real cause and what worked. It reads that list before the next job, and it keeps an honest score: how often you had to step in, and how often you had to say something *twice*.
 
@@ -17,7 +17,7 @@ A `lessons/` folder in your project:
 | `lessons/<topic>.md` | What you want, what went wrong before, what works instead, a checklist, open faults. One file for each kind of work. Plain text; read and edit it as you like. |
 | `lessons/scores.json` | Every batch of work: your corrections, how many were repeats, the time, your verdict. |
 
-And a score out of 100:
+And a score out of 100, for example:
 
 ```
 #4 2026-03-02 frontend: 76, hands-off 76, 2 corrections (1 repeated), 41 min for 3 pages, provisional, no verdict yet  | settings pages
@@ -67,6 +67,63 @@ Each gets its own list, its own checks and its own score, so you also see *where
 **They work together.** A creature that leaps on somebody is animation *and* physics *and* mechanics. The AI reads all the lists a job touches, each from the first line to the last, and files each correction under the one it belongs to. You can name them ("use animation and physics for this"), but you don't have to: it is told to look for the ones that fit.
 
 A list that has proven itself can become a skill of its own that goes with you to other projects: "make our animation lessons a skill of their own".
+
+## Try it: examples
+
+Five lists to start from, in [`keep-score/examples/`](keep-score/examples):
+
+| Example | Where it comes from |
+|---|---|
+| [`animation`](keep-score/examples/animation.md) | **Real.** An AI animated people and dinosaurs for a game; every line is something the user had to say, with what finally worked |
+| [`cutscenes`](keep-score/examples/cutscenes.md) | **Real.** From a cinematic of a minute and a half: camera, light, faces, sound |
+| [`level-design`](keep-score/examples/level-design.md) | **Real.** From a suburb of over a thousand houses one can walk into |
+| [`physics-systems`](keep-score/examples/physics-systems.md) | A starter: a specialist's checks and a few real mistakes |
+| [`gameplay-mechanics`](keep-score/examples/gameplay-mechanics.md) | A starter: a specialist's checks and a few real mistakes |
+
+Paste one of these to your AI:
+
+> Use https://github.com/surgicalhugz/keep-score for animation. Start from its animation example, then make me a walk cycle for my character and check it against the list before you show me.
+
+> Use https://github.com/surgicalhugz/keep-score. We are making a grappling hook, so combine gameplay-mechanics and physics-systems and start from the examples. Ask me what feels wrong, and log it.
+
+> Use https://github.com/surgicalhugz/keep-score for my newsletter. There is no example for that, so make the list from the mails I corrected above.
+
+> Take the cutscenes example from https://github.com/surgicalhugz/keep-score and tell me which of its points my last video breaks.
+
+By hand, from your project's folder:
+
+```
+python score.py example                 # which ones there are
+python score.py example animation       # copies it to lessons/animation.md
+python score.py begin animation "walk cycle" --with physics-systems
+```
+
+It never writes over a list you already have. An example is somebody else's taste: strike what doesn't fit, and let your own corrections take over.
+
+**What that looks like**
+
+```
+You:  use keep-score for animation, start from the example. make him pick up the crate
+AI:   Copied the animation list (65 lines, read in full) and struck two lines about attacks.
+      The one that could bite here: hands that don't really hold.            [works]
+      Here it is. Known fault: his left thumb doesn't touch the crate yet.
+You:  the crate slides in his hands when he turns
+AI:   Logged. Cause: the crate followed the wrist from the last picture. It is locked to the
+      hand in the same picture now; the lamp and the bucket had the same fault, fixed too.
+      animation: 92, 1 correction, provisional until you say it is good.
+```
+
+*(This conversation is made up. The numbers below are real.)*
+
+How it went in the project the animation list comes from, all of it, counted by the AI itself:
+
+| Work | Motions | Corrections | Said before |
+|---|---|---|---|
+| The first attack | 8 | 32 | 13 |
+| Everything else before the list existed | 46 | 11 | 4 |
+| Everything after it | 43 | 11 | 8 |
+
+Read that honestly: nothing was ever as bad as the first attack again, but the list alone did **not** make the repeats go away. Old mistakes came back in new kinds of work, because the list was there and not read closely enough, or a rule stood in it that nobody checked. That is why this skill insists on three things: every needed list is read in full, topics are narrow enough to be read, and a mistake that came back twice becomes a check that runs by itself. It is one project's story, not a proof, and most of that work the user never judged at all.
 
 ## How to use it
 
@@ -120,10 +177,10 @@ It needs nothing but Python, writes only into `lessons/`, and sends nothing anyw
 
 Your user gave you this repository because they want you to work this way. What they said together with the link is the task; this is how to set it up.
 
-1. **Get the skill.** You need the folder [`keep-score/`](keep-score): `SKILL.md`, `scripts/score.py`, `references/common-mistakes.md`. If you have a skills folder (Claude Code: `~/.claude/skills/`, or `.claude/skills/` in the project), put it there. If not, keep it anywhere you can read, or just follow `SKILL.md` from here.
+1. **Get the skill.** You need the folder [`keep-score/`](keep-score): `SKILL.md`, `scripts/score.py`, `references/common-mistakes.md`, `examples/`. If you have a skills folder (Claude Code: `~/.claude/skills/`, or `.claude/skills/` in the project), put it there. If not, keep it anywhere you can read, or just follow `SKILL.md` from here.
 2. **Read `keep-score/SKILL.md` completely**, first line to last. It is the authority; this list is only the way in. The same goes for every other document the job needs: all of it, before you start.
 3. **Find the topics**, as specific as their work. "Use this for my newsletter" is `newsletter`; "for my game" is too wide, so suggest a few specialities (`animation`, `physics-systems`, `gameplay-mechanics`, ...) and start with those today's job needs. If they gave only the link, take the kind of work you are doing together right now. Ask only if there is none. When a job touches several topics, use all of them together (`--with`).
-4. **Set it up** as described under "The first time in a project": begin a batch, then fill the lessons file from what they have already corrected or insisted on in this conversation. Don't hand them an empty form.
+4. **Set it up** as described under "The first time in a project": if one of the `examples/` fits, start from it and strike what doesn't suit them; begin a batch, then fill the lessons file from what they have already corrected or insisted on in this conversation. Don't hand them an empty form.
 5. **Tell them in two or three lines** what is kept and where, and that they only have to correct you as usual.
 6. **Do their actual task**, with the lessons in mind. Setting this up is not the work they came for.
 

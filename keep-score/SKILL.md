@@ -19,6 +19,7 @@ The script is `scripts/score.py` beside this file; run it from the project's roo
 Set it up without a questionnaire; the conversation and the project already say most of it.
 1. Pick the topics, as specific as the work is (see "Specific topics, used together").
 2. `score.py begin <topic> "..." --with <other topics>` makes the folder and an empty lessons file for each.
+   `score.py example` lists ready-made ones (`animation`, `cutscenes`, `level-design` come from real corrections; `physics-systems`, `gameplay-mechanics` are starters). If one fits, `score.py example animation` before `begin` copies it in. It holds somebody else's standards: read it in full, strike what doesn't fit this project, and tell the user that it is a starting point and not theirs yet. What this user said always outranks it.
 3. Fill that file from what has already happened: go back through this conversation (and notes the project has) for everything the user corrected, repeated, praised or insisted on. Write it down in their words, with the cause and what worked. Log no old corrections as if you had counted them live; the score starts now.
 4. Copy the fitting rows of `references/common-mistakes.md` into the checklist, and write two to five checks that belong to this kind of work: things that can be looked at and answered with yes or no.
 5. A yardstick for speed only if the work comes in countable pieces and you have an idea of the time. Otherwise leave it out.

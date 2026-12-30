@@ -16,4 +16,6 @@ In short, from the project's root (`S` is the path to `keep-score/scripts/score.
 
 Keep topics specific (`animation`, `physics-systems`, `gameplay-mechanics`, not `game`) and combine them. If the user asks for one for a speciality, make it, filled with their standards and a specialist's checks.
 
+`python S example` lists ready-made lists to start from, `python S example animation` copies one into the project. They are somebody else's standards: read in full, strike what doesn't fit, and what your user says outranks them.
+
 **Changing this repository:** `score.py` stays one file without dependencies, for Python 3.8 and up. `keep-score.skill` is a zip of the `keep-score/` folder; pack it again after a change. Keep `SKILL.md` short enough to be read every time.

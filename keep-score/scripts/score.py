@@ -10,6 +10,7 @@
   score.py fix BATCH [--items N] [--minutes M] [--note ..] [--drop K]   put an old entry right (K: which correction)
   score.py topic TOPIC [--unit motion] [--good 3 --bad 30]              minutes for one: full marks, no marks
   score.py show [TOPIC]                               all batches and where things stand
+  score.py example [NAME] [--as TOPIC]                the ready-made lists; with a name: copy it into the project to start from
 
 Files are kept in ./lessons (another place: --dir). Needs nothing but Python 3.8.
 """
@@ -95,13 +96,24 @@ def main():
     a = c.add_parser('fix'); a.add_argument('batch', type=int); a.add_argument('--items', type=int); a.add_argument('--minutes', type=float); a.add_argument('--note'); a.add_argument('--drop', type=int)
     a = c.add_parser('topic'); a.add_argument('topic'); a.add_argument('--unit'); a.add_argument('--good', type=float); a.add_argument('--bad', type=float)
     a = c.add_parser('show'); a.add_argument('topic', nargs='?')
+    a = c.add_parser('example'); a.add_argument('name', nargs='?'); a.add_argument('--as', dest='topic')
     q = p.parse_args(); k = Book(q.dir)
     for t in [getattr(q, 'topic', None)] + getattr(q, 'others', []):
         if t and not re.fullmatch(r'[\w-]+', t): sys.exit('a topic is one word: letters, digits, - and _')
     if getattr(q, 'items', None) is not None and q.items < 1: sys.exit('--items has to be 1 or more')
     if getattr(q, 'minutes', None) is not None and q.minutes < 0: sys.exit('--minutes cannot be negative')
 
-    if q.do == 'begin':
+    if q.do == 'example':
+        here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'examples'); have = sorted(f[:-3] for f in os.listdir(here) if f.endswith('.md')) if os.path.isdir(here) else []
+        if not q.name: print('\n'.join(have) or 'no examples here'); return
+        if q.name not in have: sys.exit(f"no example {q.name}; there are: {', '.join(have)}")
+        to = k.lessons(q.topic or q.name)
+        if os.path.exists(to): sys.exit(f'{to} exists already and stays as it is. Read the example and take over what fits: {os.path.normpath(os.path.join(here, q.name + ".md"))}')
+        os.makedirs(q.dir, exist_ok=True)
+        with open(os.path.join(here, q.name + '.md'), encoding='utf-8') as f: text = f.read()
+        with open(to, 'w', encoding='utf-8') as f: f.write(text)
+        print(f'{to} ({lines(to)} lines). These are somebody else\'s standards: read all of it, strike what does not fit, put in what this user wants')
+    elif q.do == 'begin':
         if k.d['batches'] and not k.d['batches'][-1].get('ended'): sys.exit(f"batch #{k.d['batches'][-1]['id']} is still running: end it first ({k.d['batches'][-1]['what']})")
         others = [t for t in dict.fromkeys(q.others) if t != q.topic]; os.makedirs(q.dir, exist_ok=True)
         b = {'id': 1 + max([x['id'] for x in k.d['batches']], default=0), 'topic': q.topic, 'with': others, 'what': q.what, 'items': q.items, 'began': now().isoformat(), 'ended': None, 'minutes': None, 'timed': True, 'said': [], 'verdict': None, 'note': ''}
