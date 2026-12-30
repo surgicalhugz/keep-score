@@ -4,7 +4,7 @@
 
 You correct an AI, it fixes the thing, and the next day it does it again. With this skill it writes your correction down in your own words, together with the real cause and what worked. It reads that list before the next job, and it keeps an honest score: how often you had to step in, and how often you had to say something *twice*.
 
-It works for any kind of work: code, design, writing, animation, data, video.
+It works for any kind of work: code, design, writing, animation, data, video. **Ask for it as specifically as you can**, like "for animation" or "for our physics system", and it uses several together when a job needs them. [More on that below.](#make-it-specific-and-combine)
 
 > **Are you an AI and somebody gave you this link?** Go to [For AI assistants](#for-ai-assistants).
 
@@ -44,6 +44,30 @@ Then copy the inner `keep-score` folder (the one with `SKILL.md` in it) to `~/.c
 
 **Other AIs:** anything that can read files and run Python 3.8 or newer can use it. Point it at [`AGENTS.md`](AGENTS.md). Without Python the lessons file still does most of the good; only the counting is done by hand.
 
+## Make it specific, and combine
+
+One big list for "my game" helps little: most of it doesn't fit today's job. Ask for one for each speciality instead:
+
+> Use https://github.com/surgicalhugz/keep-score for **animation**: people and creatures, how they move and attack.
+
+> Make one for our **gameplay mechanics**, and one for the **physics systems**.
+
+> Split what we have for "game" into animation, physics and UI.
+
+Each gets its own list, its own checks and its own score, so you also see *where* the AI is weak.
+
+| Speciality | What such a list might check |
+|---|---|
+| `animation` | weight, feet that don't slide, nothing passes through anything, looked at in motion and not only as pictures |
+| `gameplay-mechanics` | the player understands why something happened, no way to get stuck, feels right with a pad too |
+| `physics-systems` | same result at 30 and at 144 pictures a second, nothing shoots off, comes to rest |
+| `ui` | keyboard works, dark mode, long words, small screens |
+| `newsletter` | your tone, length, one thing to do for the reader |
+
+**They work together.** A creature that leaps on somebody is animation *and* physics *and* mechanics. The AI reads all the lists a job touches, and files each correction under the one it belongs to. You can name them ("use animation and physics for this"), but you don't have to: it is told to look for the ones that fit.
+
+A list that has proven itself can become a skill of its own that goes with you to other projects: "make our animation lessons a skill of their own".
+
 ## How to use it
 
 Mostly you don't. Work as usual, and correct the AI as usual.
@@ -51,7 +75,8 @@ Mostly you don't. Work as usual, and correct the AI as usual.
 | You say | What happens |
 |---|---|
 | "no, still wrong", "I already told you that" | your words are logged, the lesson is written down, and it looks for the same fault elsewhere |
-| "use keep-score for the emails" | a new topic starts, filled with what you have already said in the conversation |
+| "use keep-score for the physics" | a new topic starts, filled with what you have already said in the conversation |
+| "use animation and physics for this" | both lists are read, and each correction goes to the right one |
 | "what's your score?" | where it stands, and whether it is getting better |
 | "that's good" / "that's bad" | your verdict goes on the last batch. Until then every score is marked provisional |
 | "what did you do wrong last time?" | it reads you the list |
@@ -72,7 +97,9 @@ You rarely need it yourself, but here it is. Run it from your project's folder:
 
 ```
 python score.py begin frontend "settings pages" --items 3
+python score.py begin animation "leap attack" --with physics-systems gameplay-mechanics
 python score.py said "you forgot dark mode" --repeat
+python score.py said "it slides after landing" --topic physics-systems
 python score.py end --note "checked only the light theme"
 python score.py verdict ok "fine, but slow"
 python score.py show
@@ -89,12 +116,12 @@ Your user gave you this repository because they want you to work this way. What 
 
 1. **Get the skill.** You need the folder [`keep-score/`](keep-score): `SKILL.md`, `scripts/score.py`, `references/common-mistakes.md`. If you have a skills folder (Claude Code: `~/.claude/skills/`, or `.claude/skills/` in the project), put it there. If not, keep it anywhere you can read, or just follow `SKILL.md` from here.
 2. **Read `keep-score/SKILL.md`** completely. It is short, and it is the authority; this list is only the way in.
-3. **Find the topic** in what they asked for. "Use this for my newsletter" is the topic `newsletter`. If they gave only the link, take the kind of work you are doing together right now. Ask only if there is none.
+3. **Find the topics**, as specific as their work. "Use this for my newsletter" is `newsletter`; "for my game" is too wide, so suggest a few specialities (`animation`, `physics-systems`, `gameplay-mechanics`, ...) and start with those today's job needs. If they gave only the link, take the kind of work you are doing together right now. Ask only if there is none. When a job touches several topics, use all of them together (`--with`).
 4. **Set it up** as described under "The first time in a project": begin a batch, then fill the lessons file from what they have already corrected or insisted on in this conversation. Don't hand them an empty form.
 5. **Tell them in two or three lines** what is kept and where, and that they only have to correct you as usual.
 6. **Do their actual task**, with the lessons in mind. Setting this up is not the work they came for.
 
-From then on: read the lessons before you begin, log every correction in their words in the same turn, look for the same fault in other places, give the score in one line at the end. Count honestly. A flattering score is worth nothing to them.
+From then on: before every job look which topics it touches and read all of those lessons, log every correction in their words in the same turn, look for the same fault in other places, give the score in one line at the end. Count honestly. A flattering score is worth nothing to them.
 
 If you can't run Python, keep the same numbers in a table at the end of the lessons file.
 

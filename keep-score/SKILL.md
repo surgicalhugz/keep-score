@@ -1,6 +1,6 @@
 ---
 name: keep-score
-description: Grade your own work honestly and remember what went wrong, so the same mistake is never made twice. Keeps, for each kind of work, a file of the user's standards and past mistakes, a count of every correction and repeated mistake, and a score out of 100. Use it BEFORE starting work in an area that has a lessons/ folder or a lessons file; whenever the user corrects you, complains or repeats themselves ("no", "still wrong", "you didn't fix it", "I already told you", "again", "that looks bad"); when you finish a piece of work; and whenever they say score, grade, rate yourself, scorecard, lessons, "remember what you did wrong", "learn from this" or "get it right the first time". For any kind of work - code, design, writing, animation, data, video - not only the kind it was first used for.
+description: Grade your own work honestly and remember what went wrong, so the same mistake is never made twice. Keeps, for each kind of work, a file of the user's standards and past mistakes, a count of every correction and repeated mistake, and a score out of 100. Use it BEFORE starting work in an area that has a lessons/ folder or a lessons file; whenever the user corrects you, complains or repeats themselves ("no", "still wrong", "you didn't fix it", "I already told you", "again", "that looks bad"); when you finish a piece of work; and whenever they say score, grade, rate yourself, scorecard, lessons, "remember what you did wrong", "learn from this" or "get it right the first time". Works per speciality (animation, gameplay mechanics, physics systems, UI, emails ...) and combines several when one job needs them, so use it too when the user asks for lessons, a skill or a score for one particular kind of work.
 ---
 
 # Keep score
@@ -17,20 +17,35 @@ The script is `scripts/score.py` beside this file; run it from the project's roo
 
 ## The first time in a project
 Set it up without a questionnaire; the conversation and the project already say most of it.
-1. Name the topic after the kind of work, in one word (`animation`, `emails`, `frontend`). Two very different kinds of work are two topics.
-2. `score.py begin <topic> "..."` makes the folder and an empty lessons file.
+1. Pick the topics, as specific as the work is (see "Specific topics, used together").
+2. `score.py begin <topic> "..." --with <other topics>` makes the folder and an empty lessons file for each.
 3. Fill that file from what has already happened: go back through this conversation (and notes the project has) for everything the user corrected, repeated, praised or insisted on. Write it down in their words, with the cause and what worked. Log no old corrections as if you had counted them live; the score starts now.
 4. Copy the fitting rows of `references/common-mistakes.md` into the checklist, and write two to five checks that belong to this kind of work: things that can be looked at and answered with yes or no.
 5. A yardstick for speed only if the work comes in countable pieces and you have an idea of the time. Otherwise leave it out.
 6. Tell the user in two or three lines what is kept, where, and that they need to do nothing but correct you as usual. Then get on with their actual task.
 
+## Specific topics, used together
+"Game" is too wide a topic: its list grows long, most of it doesn't fit today's job, and so it gets skimmed. `animation`, `gameplay-mechanics`, `physics-systems`, `level-design`, `ui`, `sound` each stay short and exact. The test: would a specialist in this read the whole list and find nearly all of it useful? If not, split it.
+
+**The user asks for one** ("make this for physics", "I want one for our gameplay mechanics"): make that topic and fill it with what belongs to it: their standards from the conversation and the project, and the checks a specialist would make, such as "does it still work at 30 and at 144 pictures a second" for physics or "can the player tell why he was hit" for mechanics. Mark checks of your own as yours until the user agrees. If they gave only a wide word and the work clearly has several specialities, suggest two to four topics in one line and start with those the current job needs.
+
+**You notice one is missing:** three corrections about the same speciality inside a wider topic are a reason to give it a file of its own. Move them there and say so.
+
+**One job often needs several.** A creature that leaps on somebody is animation and physics and mechanics. Before starting, go through the topics that exist (`ls lessons/`) and take every one the job touches, not only the one the user named:
+- `score.py begin animation "leap attack" --with physics-systems gameplay-mechanics`; the first is the main one, the rest are read just the same.
+- Read all of their files. Where two disagree, the main topic decides, unless the other one is about something breaking; ask if it matters to the user.
+- `score.py said "it slides after landing" --topic physics-systems`: a correction goes to the speciality it is about, so each keeps its own score and the weak one shows.
+- Two or three are usual. If a job needs five, it is probably several jobs.
+
+**Lessons that should go along to other projects:** when the user asks for a skill of its own for a speciality, make `<topic>-lessons/SKILL.md` in their skills folder: a description that names when to use it, then the content of the lessons file without what only holds in this project. In a project that has both, use both; new lessons go into the project's file first, and what proves to be general moves to the skill.
+
 ## Before you start
-1. Read `lessons/<topic>.md`, all of it. Most repeated mistakes happen because it existed and nobody looked. If this kind of work is new, also read `references/common-mistakes.md` once.
-2. `score.py begin <topic> "what you are about to do" --items N` starts the clock and prints the last score, the mistakes that keep coming back and the open faults. Say in one line which of them could bite this time.
+1. Read `lessons/<topic>.md` of every topic this job touches, all of it. Most repeated mistakes happen because it existed and nobody looked. If this kind of work is new, also read `references/common-mistakes.md` once.
+2. `score.py begin <topic> "what you are about to do" --items N` (with `--with` for the other topics) starts the clock and prints the last score, the mistakes that keep coming back and the open faults. Say in one line which of them could bite this time.
 
 ## When the user corrects you
 In the same turn, before or right after the fix:
-1. Log it in **their** words: `score.py said "the hands go through the table"`. Add `--repeat` if the lessons file already had it or they have told you before. It goes to the latest batch, also a finished one: a correction belongs to the work that caused it, not to the fix.
+1. Log it in **their** words: `score.py said "the hands go through the table"`. Add `--topic` if it is about another topic of this job than the main one, and `--repeat` if the lessons file already had it or they have told you before. It goes to the latest batch, also a finished one: a correction belongs to the work that caused it, not to the fix.
 2. Write the lesson into `lessons/<topic>.md`: what was said, the real cause, what works. "Be more careful" is not a lesson, since nobody can check it. "Take the hand's direction from the shoulder, not the elbow" is.
 3. Look for the same fault everywhere else. The thing they named is an example of its kind, rarely the only one.
 
