@@ -64,7 +64,7 @@ Each gets its own list, its own checks and its own score, so you also see *where
 | `ui` | keyboard works, dark mode, long words, small screens |
 | `newsletter` | your tone, length, one thing to do for the reader |
 
-**They work together.** A creature that leaps on somebody is animation *and* physics *and* mechanics. The AI reads all the lists a job touches, and files each correction under the one it belongs to. You can name them ("use animation and physics for this"), but you don't have to: it is told to look for the ones that fit.
+**They work together.** A creature that leaps on somebody is animation *and* physics *and* mechanics. The AI reads all the lists a job touches, each from the first line to the last, and files each correction under the one it belongs to. You can name them ("use animation and physics for this"), but you don't have to: it is told to look for the ones that fit.
 
 A list that has proven itself can become a skill of its own that goes with you to other projects: "make our animation lessons a skill of their own".
 
@@ -82,6 +82,12 @@ Mostly you don't. Work as usual, and correct the AI as usual.
 | "what did you do wrong last time?" | it reads you the list |
 
 You don't have to give numbers. The score comes from what you say, not from how the AI feels about its work.
+
+### It has to read everything it needs
+
+The skill tells the AI to read every document a job needs **completely** before it starts: the lists of all topics involved, whatever they point to, the project's instructions, and the documents you named. No skimming, no stopping after the first page, no working from memory, and it reads them again after a long conversation has been shortened. The script prints how many lines each list has, so a half-read one is noticed. What can't be read has to be told to you first.
+
+If you have doubts, ask: "did you read all of it?"
 
 ### How the score is made
 
@@ -115,13 +121,13 @@ It needs nothing but Python, writes only into `lessons/`, and sends nothing anyw
 Your user gave you this repository because they want you to work this way. What they said together with the link is the task; this is how to set it up.
 
 1. **Get the skill.** You need the folder [`keep-score/`](keep-score): `SKILL.md`, `scripts/score.py`, `references/common-mistakes.md`. If you have a skills folder (Claude Code: `~/.claude/skills/`, or `.claude/skills/` in the project), put it there. If not, keep it anywhere you can read, or just follow `SKILL.md` from here.
-2. **Read `keep-score/SKILL.md`** completely. It is short, and it is the authority; this list is only the way in.
+2. **Read `keep-score/SKILL.md` completely**, first line to last. It is the authority; this list is only the way in. The same goes for every other document the job needs: all of it, before you start.
 3. **Find the topics**, as specific as their work. "Use this for my newsletter" is `newsletter`; "for my game" is too wide, so suggest a few specialities (`animation`, `physics-systems`, `gameplay-mechanics`, ...) and start with those today's job needs. If they gave only the link, take the kind of work you are doing together right now. Ask only if there is none. When a job touches several topics, use all of them together (`--with`).
 4. **Set it up** as described under "The first time in a project": begin a batch, then fill the lessons file from what they have already corrected or insisted on in this conversation. Don't hand them an empty form.
 5. **Tell them in two or three lines** what is kept and where, and that they only have to correct you as usual.
 6. **Do their actual task**, with the lessons in mind. Setting this up is not the work they came for.
 
-From then on: before every job look which topics it touches and read all of those lessons, log every correction in their words in the same turn, look for the same fault in other places, give the score in one line at the end. Count honestly. A flattering score is worth nothing to them.
+From then on: before every job look which topics it touches and read all of those lessons in full, with everything they point to, log every correction in their words in the same turn, look for the same fault in other places, give the score in one line at the end. Count honestly. A flattering score is worth nothing to them.
 
 If you can't run Python, keep the same numbers in a table at the end of the lessons file.
 

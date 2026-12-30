@@ -76,6 +76,9 @@ def stand(k, topic):
     if len(s) > 3: old = sum(s[:-3]) / len(s[:-3]); t += f', before that {old:.0f}: ' + ('better' if last > old + 2 else 'worse' if last < old - 2 else 'about the same')
     return t
 
+def lines(path):
+    with open(path, encoding='utf-8') as f: return len(f.read().splitlines())
+
 def faults(path):
     if not os.path.exists(path): return []
     with open(path, encoding='utf-8') as f: m = re.search(r'^##\s*Open faults.*?$(.*?)(?=^## |\Z)', f.read(), re.S | re.M | re.I)
@@ -107,7 +110,7 @@ def main():
             path = k.lessons(t); fresh = not os.path.exists(path); k.d['topics'].setdefault(t, {})
             if fresh:
                 with open(path, 'w', encoding='utf-8') as f: f.write(START.format(t=t.capitalize()))
-            print('\n' + stands[t]); print(('  new, empty: ' if fresh else '  READ FIRST: ') + path)
+            print('\n' + stands[t]); print(('  new, empty: ' if fresh else f'  READ ALL OF IT FIRST ({lines(path)} lines): ') + path)
             again = [x['words'] for o in k.d['batches'] for x in o['said'] if x['repeat'] and x.get('topic', o['topic']) == t]
             if again: print('  came back before:', *[f'    - {w}' for w in again[-6:]], sep='\n')
             if faults(path): print('  open faults:', *['    ' + f for f in faults(path)[:8]], sep='\n')

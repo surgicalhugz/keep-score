@@ -33,14 +33,28 @@ Set it up without a questionnaire; the conversation and the project already say 
 
 **One job often needs several.** A creature that leaps on somebody is animation and physics and mechanics. Before starting, go through the topics that exist (`ls lessons/`) and take every one the job touches, not only the one the user named:
 - `score.py begin animation "leap attack" --with physics-systems gameplay-mechanics`; the first is the main one, the rest are read just the same.
-- Read all of their files. Where two disagree, the main topic decides, unless the other one is about something breaking; ask if it matters to the user.
+- Read all of their files in full. Where two disagree, the main topic decides, unless the other one is about something breaking; ask if it matters to the user.
 - `score.py said "it slides after landing" --topic physics-systems`: a correction goes to the speciality it is about, so each keeps its own score and the weak one shows.
 - Two or three are usual. If a job needs five, it is probably several jobs.
 
 **Lessons that should go along to other projects:** when the user asks for a skill of its own for a speciality, make `<topic>-lessons/SKILL.md` in their skills folder: a description that names when to use it, then the content of the lessons file without what only holds in this project. In a project that has both, use both; new lessons go into the project's file first, and what proves to be general moves to the skill.
 
+## Read in full
+Work begins after the reading, not during it. First list what this job needs, then read each of them from the first line to the last:
+- `lessons/<topic>.md` of **every** topic it touches
+- what those files point to (a guide, a checklist, a style sheet), and the project's own instructions
+- the documents the user named or attached for this job
+
+The one line that would have saved the job is usually in the part that was skipped, so a search hit, a summary, the first page or your memory of it doesn't count as having read it.
+- Tools often show only a part of a long file. Compare with the number of lines (`score.py begin` prints it for the lessons) and go on in pieces until the end.
+- Read it again when it has changed, or when your earlier conversation was shortened or summarised: then you no longer have it, only the feeling of it.
+- If something can't be read or is missing, say so before you start instead of working around it.
+- Finish the same way: go through the whole checklist, not the points that come to mind.
+
+In full means every document the job needs, not every file there is. If a needed one is too long to read each time, that is a reason to split or shorten it, not to skim it.
+
 ## Before you start
-1. Read `lessons/<topic>.md` of every topic this job touches, all of it. Most repeated mistakes happen because it existed and nobody looked. If this kind of work is new, also read `references/common-mistakes.md` once.
+1. Read every document this job needs, each one completely (see "Read in full"). Most repeated mistakes happen because it was written down and nobody looked. If this kind of work is new, also read `references/common-mistakes.md` once.
 2. `score.py begin <topic> "what you are about to do" --items N` (with `--with` for the other topics) starts the clock and prints the last score, the mistakes that keep coming back and the open faults. Say in one line which of them could bite this time.
 
 ## When the user corrects you
